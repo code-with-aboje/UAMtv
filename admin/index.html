@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>uamTv signup</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="formContainer">
+       
+        <form>
+             <div class="iconDiv">
+                <img src="admin.jpeg" alt="">
+             </div>
+             <h2>Sign up</h2>
+            <label for="firstname">User name</label>
+            <br>
+            <br>
+            <input type="text" name="text" id="userName" placeholder="Enter username" >
+            <br>
+            <br>
+            <label for="firstname">Email</label>
+            <br>
+            <br>
+            <input type="text" name="text" id="email" placeholder="Enter email" >
+            <br>
+            <br>
+            <label for="password">Create password</label>
+            <br>
+            <br>
+            <input type="password" name="text" id="createPassword" placeholder="Create password" >
+            <br>
+            <br>
+            <label for="password">Confirm password</label>
+            <br>
+            <br>
+            <input type="password" name="text" id="confirmPassword" placeholder="Confirm password" >
+            <br>
+            <br>
+            <div class="buttonDiv">
+                <button id="registerBtn">Register</button>
+            </div>
+              <div class="buttonDiv">
+                <p>already have an account? <a href="adminLogin.html">login</a></p>
+            </div>
+        </form>
+    </div>
+    <script>
+          // form variables
+        const userName = document.getElementById("userName");
+        const email = document.getElementById("email");
+        const createPassword = document.getElementById("createPassword");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const registerBtn = document.getElementById("registerBtn");
+
+        registerBtn.addEventListener('click', function(e){
+            e.preventDefault()
+            let name = userName.value;
+            let userEmail = email.value;
+            let user_password = createPassword.value;
+            let confirm_Password = confirmPassword.value;
+            console.log(`name: ${name} \n email: ${userEmail} \n password: ${user_password} \n ${confirm_Password}`)
+            
+        })
+    </script>
+</body>
+</html>

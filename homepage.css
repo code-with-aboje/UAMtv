@@ -1,0 +1,518 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html, body {
+    height: 100%;
+    width: 100%;
+    font-family: sans-serif;
+  }
+  #status{
+    color:rgb(95, 240, 95);
+    font-family: monospace;
+    font-size:1rem;
+  }
+  h3{
+    font-family:'Times New Roman', Times;
+  }
+  .icon img{
+    width:60px;
+
+  }
+  .botName{
+    margin-left:2%;
+    font-size: 1.5rem;
+  }
+  #status{
+    font-size:1rem;
+  }
+  .chat-app {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    background: white;
+    overflow: hidden;
+  
+  
+  }
+  
+  .chat-header {
+    height:100px;
+    background:white ;
+    color: white;
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding:0 12px;
+    border-bottom:1px solid #ccc;
+    justify-content: space-between;
+    position: relative;
+  }
+  
+  .chat-messages {
+    flex-grow: 1;
+    overflow-y: auto;
+    background:white;
+    display: flex;
+    flex-direction: column;
+    
+  }
+  /*
+  .message {
+    padding: 8px 12px;
+    margin: 8px 0;
+    max-width: 80%;
+    line-height: 1.4;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+  */
+
+  #userMessage{
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    align-self: flex-end;
+    color:black;
+    font-weight:bold;
+    margin:8px 0;
+    padding: 8px 12px;
+    max-width: 80%;
+    line-height: 1.4;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    font-family: 'Times New Roman';
+  }
+  #botMessage{
+    background: linear-gradient(to right, #9093B0, #2A2C3E);
+    align-self: flex-start;
+    color: white;
+    font-weight:bold;
+    margin:8px 0;
+    padding: 8px 12px;
+    max-width: 80%;
+    line-height: 1.4;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    font-family: 'Times New Roman';
+
+  }
+  
+.chat-footer {
+  background:white;
+  display: flex;
+  align-items: flex-end;
+  padding:none;
+  gap:1px;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  border-top:2px solid #ccc;
+  justify-content:space-between;
+}
+.flexDiv{
+    display: flex;
+    justify-content: center;
+    justify-content: sp;
+}
+
+.chat-footer textarea {
+  flex: 0.95;
+  resize: none; /* disable manual resize */
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  line-height: 1.4;
+  min-height: 40px;
+  max-height: 150px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.chat-footer button {
+  background: linear-gradient(to right, #2c3e50, #4ca1af);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0 16px;
+  height: 100%;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  width:90px;
+}
+
+/* animation */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #ccc;
+  color: black;
+  font-weight: bold;
+  font-family: monospace;
+  width: fit-content;
+}
+
+.typing-indicator .dot {
+  width: 8px;
+  height: 8px;
+  background: black;
+  border-radius: 50%;
+  animation: blink 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-indicator .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.section1{
+    background:#ccc;
+    height:40px;
+    width:200px;
+    border-right: 1px solid black;
+}
+.section2{
+    background:#ccc;
+    height:40px;
+    width:200px;
+    border-left:1px solid black;
+    position: absolute;
+    right:0;
+
+}
+.footer{
+  display: flex;
+  justify-content: space-between;
+
+
+}
+.left{
+  background-color:#ffff;
+  border-top: 1px solid #ccc;
+  width:100%;
+text-align: center;
+padding: 10px;
+}
+/* 
+.right{
+  background-color: #ffff;
+  width:100%;
+  text-align: center;
+  padding: 10px;
+
+}
+   */
+.text{
+  display:block;
+  margin: 0 auto;
+ /* background:red; */
+  height: auto;
+  width: 95%;
+  padding:0px;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+
+}
+.post1{
+  background:white;
+  border: 1px,solid,#ccc;
+  height:auto;
+  width:100%;
+  display: block;
+  margin: 0 auto;
+  margin-top: 3%;
+  padding:0px;
+  padding-bottom: 20px;
+}
+.admin{
+  height: 50px;
+  padding:4px ;
+
+}
+#admin{
+  font-weight: bold;
+  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+.imageDiv{
+  height: 50px;
+  width: 50px;
+  border-radius: 100%;
+  display: flex;
+  align-items: center;
+}
+.name{
+  margin-left: 10px;
+}
+.admin img{
+  height: inherit;
+  width: inherit;
+  border-radius: 100%;
+}
+.content{
+  height: auto;
+  width: 100%;
+ /* background: red; */
+  display: block;
+  margin: 0 auto;
+  border-radius: 5px;
+  margin-top:  inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:0px;
+
+}
+.content img{
+  height:95%;
+  width: inherit;
+  border: 1px solid #ccc;
+}
+.commentSection{
+  background:white;
+  width:95%;
+  height:40px;
+  display: block;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Times New Roman', Times, serif;
+
+}
+.react{
+  background:#f0eded;
+  height: inherit;
+  width:auto;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius:9px;
+  
+}
+.comment{
+  background:#f0eded;;
+  height: inherit;
+   width:auto;
+  padding: 10px;
+  display: flex;
+   align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  
+}
+.share{
+  background:#f0eded;
+  height: inherit;
+   width:auto;
+  padding: 10px;
+   align-items: center;
+   display: flex;
+  justify-content: center;
+  border:none;
+  border-radius: 8px;
+  
+}
+/* 
+#thumbsCount
+#commentsCount
+#whatsApp
+#shareBtn
+*/
+#thumbsCount{
+  font-size: 1.1rem;
+}
+#commentsCount{
+  font-size: 1.1rem;
+}
+.commentStats{
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  height:auto;
+  padding: 3px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.creator{
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.rights{
+  font-family: 'Times New Roman', Times, serif;
+}
+.year{
+  font-family: 'Times New Roman', Times, serif;
+}
+/* Comment Section
+.commentSection{
+  background: red;
+  height: 30px;
+} */
+
+/* MAIN COMMENT SECTION */
+.MaincommentSection{
+  background-color:white;
+  border-top: 1px solid #ccc;
+  padding:0px;
+  transition: all ease 1s;
+  /* flex-direction: column; */
+  
+}
+header{
+  background:white;
+  border-bottom:2px solid #ccc ;
+  text-align:center;
+  font-family: 'Times New Roman', Times, serif;
+  padding: 5px;
+  font-size:1.1rem;
+}
+.comments{
+  overflow-y: auto;
+  background:white;
+  background:white;
+  height: 200px;
+  padding: 10px;
+}
+.commentFooter{
+  background:white;
+  border-top: 2px solid #ccc;
+  height:auto;
+  padding: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+ 
+}
+.comment1{
+  background: #5b5353;
+  height: 34px;
+  width:90%;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto;
+}
+.inputDiv{
+  width: 90%;
+  height: 34px;
+}
+.buttonDiv{
+  width:100px;
+  height: 34px;
+}
+.buttonDiv button{
+  width: inherit;
+  height: inherit;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  background: rgb(18, 81, 218);
+  transition: all ease 0.15s;
+}
+.buttonDiv button:hover{
+  cursor: pointer;
+  background: white;
+  color: black;
+  border: 1px solid blue;
+}
+.inputDiv input{
+  width: inherit;
+  height: inherit;
+  border-radius: 7px;
+  border:1px solid #ccc;
+  outline: none;
+  padding-left:3%;
+}
+#likesDiv{
+  background: red;
+}
+input::placeholder{
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.1rem;
+
+}
+.a{
+  color: #444;
+ margin-left: 10px;
+
+}
+a{
+  text-decoration: none;
+  padding:9px;
+
+  display: block;
+  text-align: center;
+}
+a:hover{
+  background: #ccc;
+}
+.nav{
+  background: white;
+  border: none;
+  height: 100px;
+  width: 200px;
+  position: absolute;
+  right: 0;
+  box-shadow: 0px 0px 3px rgba(0, 0, 0, 0.3);
+  padding-top: 16px;
+  padding-left: 0px;
+  border-radius: 9px;
+  width: 150px;
+  font-size:0.9rem;
+  height: auto;
+  padding-top: 0px;
+ 
+}
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0; }
+  40% { opacity: 1; }
+}
+@media (min-width :600px) {
+  .chat-app{
+    width:700px;
+    height: 90vh;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgb(0, 0, 0, 0.3);
+  }
+  body{
+    background:#e0e0e0;
+    display:flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chat-footer{
+    display: flex;
+    align-items: center;
+  }
+  *{
+    font-size: 1.3rem;
+  }
+  .nav{
+    height:auto;
+  }
+  .nav a{
+    font-size: 1rem;
+  }
+}
+

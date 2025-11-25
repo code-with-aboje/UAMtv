@@ -1,0 +1,149 @@
+.create-post {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  padding: 1rem;
+  max-width: 600px;
+  margin: auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.post-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.profile-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+textarea {
+  flex: 1;
+  height: 150px;
+  border: none;
+  resize: none;
+  font-size: 1rem;
+  padding: 8px;
+  border-radius: 6px;
+  background-color: #f3f4f6;
+  min-height: 60px;
+  padding: 4%;
+ font-family: Georgia, 'Times New Roman', Times, serif;
+}
+textarea::placeholder{
+    font-family: Georgia, 'Times New Roman', Times, serif;
+}
+textarea:focus {
+  outline: 2px solid #3b82f6;
+  background-color: white;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.file-label {
+  cursor: pointer;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.post-btn {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  cursor: pointer;
+  /* transition: background 0.2s; */
+}
+/* 
+.text-area{
+
+  
+} */
+.post-btn:hover {
+  background-color: #2563eb;
+}
+header{
+    background: linear-gradient(145deg, #1e293b 0%, #334155 50%, #475569 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    height: 50px;
+}
+header h2{
+    text-align: center;
+}
+.file-label{
+    display: flex;
+    align-items: center;
+}
+#post{
+    margin-left: 5%;
+    font-weight: bold;
+}
+.postImage{
+    width:100%;
+    height:auto;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+.postImage img{
+    width: inherit;
+    height: inherit;
+}
+.menu-toggle2{
+  margin-top: 15px;
+  margin-left: 15px;
+  padding: 10px 15px;
+  font-size: 18px;
+  background-color: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  z-index: 1001;
+}
+/* Responsive Design */
+@media (max-width: 480px) {
+  .create-post {
+    padding: 0.8rem;
+  }
+
+  .profile-pic {
+    width: 35px;
+    height: 35px;
+  }
+
+  .post-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .post-btn {
+    width: 100%;
+  }
+  .create-post{
+    margin-top: 13%;
+  }
+ 
+
+}

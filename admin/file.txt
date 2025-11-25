@@ -1,0 +1,14 @@
+let storedPost = '';
+
+ref.once('value', (snapshot)=>{
+  const data = snapshot.val();
+  console.log('all posts', data);
+
+  if (data) {
+    Object.keys(data).forEach(key => {
+      storedPost = data[key].post_text; // overwrites each time
+    });
+  }
+
+  console.log('Final storedPost:', storedPost); // last post in the loop
+});

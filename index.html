@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>uamTv signup</title>
+
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="formContainer">
+       
+        <form id="signUpForm">
+             <div class="iconDiv">
+                <img src="uam.png" alt="">
+             </div>
+             <h2>Sign up</h2>
+            <label for="user name">User name</label>
+            <label for="name" id="name"></label>
+            <br>
+            <br>
+            <input type="text" name="text" id="userName" placeholder="Enter username" >
+            <br>
+            <br>
+            <label for="email">Email</label>
+            <br>
+            <br>
+            <input type="text" name="text" id="email" placeholder="Enter email" >
+            <br>
+            <br>
+            <label for="createpassword">Create password</label>
+            <br>
+            <br>
+            <input type="password" name="text" id="createPassword" placeholder="Create password" >
+            <br>
+            <br>
+            <label for="confirmpassword">Confirm password</label>
+            <br>
+            <br>
+            <input type="password" name="text" id="confirmPassword" placeholder="Confirm password" >
+            <br>
+            <br>
+            <div class="buttonDiv">
+                <button id="registerBtn">Register</button>
+            </div>
+              <div class="buttonDiv">
+                <p>already have an account? <a href="login.html">login</a></p>
+            </div>
+        </form>
+    </div>
+    <script>
+        // form variables
+        const userName = document.getElementById("userName");
+        const email = document.getElementById("email");
+        const createPassword = document.getElementById("createPassword");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const registerBtn = document.getElementById("registerBtn");
+
+
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyC9PHl-5YToWNrKXcSADd9rFXEmTlQHIXw",
+  authDomain: "uamtv-29059.firebaseapp.com",
+  databaseURL: "https://uamtv-29059-default-rtdb.firebaseio.com",
+  projectId: "uamtv-29059",
+  storageBucket: "uamtv-29059.firebasestorage.app",
+  messagingSenderId: "135907744448",
+  appId: "1:135907744448:web:9845d40b6dc3e52ddfeb25",
+  measurementId: "G-7R8VZV0F0J"
+};
+  
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
+  const ref = database.ref("SignUpData");
+
+  
+  // register button event listener
+
+    registerBtn.addEventListener('click', function(e){
+            e.preventDefault()
+            let name = userName.value;
+            let userEmail = email.value;
+            let user_password = createPassword.value;
+            let confirm_Password = confirmPassword.value;
+
+
+            window.location.href = 'homepage.html';
+    ref.push({
+        user_confirm_password: confirm_Password,
+        user_email: userEmail,
+        users_pasword: user_password,
+        user_name: name
+        
+      })
+      .then(() => {
+        console.log('form has been saved successully');
+        formData.reset();
+        
+        
+      })
+      .catch((error) => {
+        console.log('not saved', error);
+      });
+            console.log(`name: ${name} \n email: ${userEmail} \n password: ${user_password} \n ${confirm_Password}`)
+            
+        });
+        var getData = firebase.database().ref(`signUpData`);
+
+        getData.on('child_added', (data)=>{
+          console.log(data.key);
+        })
+       
+    </script>
+</body>
+</html>

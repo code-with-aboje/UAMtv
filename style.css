@@ -1,0 +1,116 @@
+body{
+    background: wheat;
+}
+.formContainer{
+    background-color:white;
+    height:700px;
+    width: 500px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto;
+    margin-top: 2%;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 56px;
+}
+form{
+    display: block;
+    margin: 0 auto;
+    width: 90%;
+    padding: 12% 0px;
+}
+input{
+    width:90%;
+    height: 34px;
+    border-radius:5px;
+    outline: none;
+    border:1px solid #ccc;
+    padding-left: 12px;
+    
+}
+input::placeholder{
+    color:rgb(46, 44, 44);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+label{
+    font-size: large;
+}
+#registerBtn{
+    background-color: rgb(39, 38, 38);
+    color: white;
+    width:50%;
+    display: block;
+    padding: 12px 17px;
+    border-radius:7px;
+    border: none;
+    outline: none;
+}
+#requestCodeBtn{
+    background-color: rgb(39, 38, 38);
+    color: white;
+    width:50%;
+    display: block;
+    padding: 12px 17px;
+    border-radius:7px;
+    border: none;
+    outline: none;
+}
+#changePasswordBtn{
+    background-color: rgb(39, 38, 38);
+    color: white;
+    width:50%;
+    display: block;
+    padding: 12px 17px;
+    border-radius:7px;
+    border: none;
+    outline: none;
+}
+.buttonDiv{
+    margin-top: 20px;
+    width: 95%;
+    display: flex;
+    justify-content: center;
+}
+a{
+    text-decoration: none;
+    color: red;
+}
+label{
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.iconDiv{
+    width: 100px;
+    height: 100px;
+    display: block;
+    margin: 0 auto;
+}
+.iconDiv img{
+    width: inherit;
+    height: inherit;
+}
+h2{
+    text-align: center;
+}
+.login{
+    height:auto;
+    max-width:300px;
+    padding: 12px;
+    background: #f2f6fa;
+    border-radius:5px;
+}
+.resetPassDiv{
+    display: flex;
+    justify-content: center;
+}
+@media(max-width:700px){
+    body{
+        margin: 0;
+        padding: 0;
+    }
+    .formContainer{
+        width: 100%;
+        height: 100vh;
+        margin: 0;
+    }
+}
